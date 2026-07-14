@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Ramos | Atendimento via WhatsApp</title>
-<meta name="description" content="Fale com a gente agora mesmo pelo WhatsApp e receba valores e condições em segundos." />
+<title>Ramos Imóveis | Atendimento via WhatsApp</title>
+<meta name="description" content="Conheça o Alegria Patteo Mogilar e o Fazenda Itapety, em Mogi das Cruzes, e fale com a Ramos Imóveis pelo WhatsApp." />
 <style>
   :root {
     --green: #25D366;
@@ -154,6 +154,37 @@
     font-size: 0.85rem;
   }
 
+  .dev-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 28px;
+  }
+  .dev-card {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .dev-photo {
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 8px;
+    color: rgba(255,255,255,0.55);
+    font-size: 0.8rem;
+    text-align: center;
+    padding: 16px;
+  }
+  .dev-photo .icon-big { font-size: 2rem; }
+  .dev-photo.alegria { background: linear-gradient(135deg, #16323c, #1f4a55); }
+  .dev-photo.itapety { background: linear-gradient(135deg, #1c3320, #2c4a2b); }
+  .dev-body { padding: 24px; }
+  .dev-body h3 { font-size: 1.15rem; margin-bottom: 6px; }
+  .dev-body .dev-location { color: var(--green); font-size: 0.82rem; font-weight: 600; margin-bottom: 12px; }
+  .dev-body p { color: var(--muted); font-size: 0.92rem; margin-bottom: 20px; }
+
   .whatsapp-float {
     position: fixed;
     bottom: 24px;
@@ -172,17 +203,52 @@
 
 <header>
   <div class="container">
-    <div class="logo">Ramos<span>.</span></div>
+    <div class="logo">Ramos Imóveis<span>.</span></div>
     <a class="btn small" id="cta-header" href="#" target="_blank" rel="noopener">Falar no WhatsApp</a>
   </div>
 </header>
 
 <section class="hero">
   <div class="container">
-    <h1>Receba valores e condições na hora, direto no seu WhatsApp</h1>
-    <p>Chame agora e converse com nosso atendimento automático. Rápido, sem enrolação e sem custo.</p>
+    <h1>Alegria Patteo Mogilar e Fazenda Itapety: valores e condições na hora, direto no seu WhatsApp</h1>
+    <p>Fale com a Ramos Imóveis e receba plantas, valores e condições dos empreendimentos em Mogi das Cruzes sem sair do WhatsApp.</p>
     <a class="btn" id="cta-hero" href="#" target="_blank" rel="noopener">💬 Chamar no WhatsApp</a>
     <div class="hero-note">Resposta em poucos segundos, 24 horas por dia.</div>
+  </div>
+</section>
+
+<section id="empreendimentos">
+  <div class="container">
+    <h2 class="section-title">Nossos empreendimentos</h2>
+    <p class="section-sub">Conheça os lançamentos que a Ramos Imóveis trabalha em Mogi das Cruzes.</p>
+    <div class="dev-grid">
+      <div class="dev-card">
+        <!-- TODO: trocar pela foto oficial (ex.: <img src="images/alegria-patteo-mogilar.jpg" alt="Alegria Patteo Mogilar" style="width:100%;height:200px;object-fit:cover;">) -->
+        <div class="dev-photo alegria">
+          <span class="icon-big">🏙️</span>
+          <span>Foto do Alegria Patteo Mogilar aqui</span>
+        </div>
+        <div class="dev-body">
+          <h3>Alegria Patteo Mogilar</h3>
+          <div class="dev-location">Vila Mogilar, Mogi das Cruzes</div>
+          <p>Apartamentos de 2 e 3 dormitórios dentro do Patteo Mogilar, com mais de 40 itens de lazer.</p>
+          <a class="btn small dev-cta" data-dev="Alegria Patteo Mogilar" href="#" target="_blank" rel="noopener">💬 Falar sobre o Alegria</a>
+        </div>
+      </div>
+      <div class="dev-card">
+        <!-- TODO: trocar pela foto oficial (ex.: <img src="images/fazenda-itapety.jpg" alt="Fazenda Itapety" style="width:100%;height:200px;object-fit:cover;">) -->
+        <div class="dev-photo itapety">
+          <span class="icon-big">🌳</span>
+          <span>Foto do Fazenda Itapety aqui</span>
+        </div>
+        <div class="dev-body">
+          <h3>Fazenda Itapety</h3>
+          <div class="dev-location">Aos pés da Serra do Itapeti, Mogi das Cruzes</div>
+          <p>Loteamento de alto padrão com lotes a partir de 420 m², em meio a áreas verdes preservadas.</p>
+          <a class="btn small dev-cta" data-dev="Fazenda Itapety" href="#" target="_blank" rel="noopener">💬 Falar sobre o Itapety</a>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -246,7 +312,7 @@
 
 <footer>
   <div class="container">
-    &copy; <span id="year"></span> Ramos. Todos os direitos reservados.
+    &copy; <span id="year"></span> Ramos Imóveis. Todos os direitos reservados.
   </div>
 </footer>
 
@@ -261,6 +327,12 @@
   ["cta-header", "cta-hero", "cta-banner", "cta-float"].forEach((id) => {
     const el = document.getElementById(id);
     if (el) el.href = link;
+  });
+
+  document.querySelectorAll(".dev-cta").forEach((el) => {
+    const dev = el.dataset.dev;
+    const msg = `Olá! Vim pelo site e gostaria de saber valores e condições do ${dev}.`;
+    el.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
   });
 
   document.getElementById("year").textContent = new Date().getFullYear();
